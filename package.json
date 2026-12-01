@@ -74,7 +74,7 @@
         "minimatch": "^11.0.1",
         "mpeg2toh264": "github:tsukumijima/mpeg2toh264#9cde78d90944cab1f678d54ea28cee0becb4ef55",
         "mpegts.js": "github:tsukumijima/mpegts.js#9f6c3dbb661754f0d3e7b42949fbcf698883d480",
-        "patch-package": "^7.0.2",
+        "patch-package": "^8.0.1",
         "postcss": "^8.4.39",
         "postcss-loader": "^7.3.4",
         "sass": "1.77.6",
@@ -90,7 +90,7 @@
         "vuepress": "1.9.10",
         "webpack": "^5.93.0",
         "webpack-cli": "^5.1.4",
-        "webpack-dev-server": "^5.2.1",
+        "webpack-dev-server": "^6.0.0",
         "yorkie": "^2.0.0"
     },
     "gitHooks": {
