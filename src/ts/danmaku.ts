@@ -241,9 +241,14 @@ class Danmaku {
 
             const danItemRight = (danmakuItem: HTMLElement) => {
                 const danmakuItemWidth = danmakuItem.offsetWidth || parseInt(danmakuItem.style.width);
-                const danmakuItemRight =
-                    danmakuItem.getBoundingClientRect().right || this.container.getBoundingClientRect().right + danmakuItemWidth;
-                return this.container.getBoundingClientRect().right - danmakuItemRight;
+                // an item that is not rendered yet is still waiting just outside the right edge
+                if (danmakuItem.getClientRects().length === 0) {
+                    return -danmakuItemWidth;
+                }
+                // measure in the container's own coordinates, because getBoundingClientRect() returns the box
+                // after the transforms of the ancestors, and gives the vertical position when the player is rotated
+                const translateX = new DOMMatrixReadOnly(getComputedStyle(danmakuItem).transform).m41;
+                return this.container.offsetWidth - (danmakuItem.offsetLeft + translateX + danmakuItemWidth);
             };
 
             const danSpeed = (width: number) => (danWidth + width) / 5;
